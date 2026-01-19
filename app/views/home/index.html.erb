@@ -1,0 +1,303 @@
+<!-- Header/Navigation -->
+<header class="w-full bg-[#2196F3] sticky top-0 z-50 shadow-md">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a href="/" class="flex items-center text-2xl md:text-3xl font-bold text-white">
+          <span>GR</span>
+          <svg class="w-6 h-6 md:w-7 md:h-7 text-[#4CAF50] mx-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17,8C8,10 5.9,16.17 3.82,21.34l1.89,0.66c0.58-1.66 1.78-3.64 3.31-5.49C10.5,15.83 12.22,14 14,14c1.35,0 2.5,0.78 3.05,1.91L17,8M14.5,2C15.88,2 17,3.12 17,4.5S15.88,7 14.5,7 12,5.88 12,4.5 13.12,2 14.5,2M14.5,8C16.43,8 18,9.57 18,11.5S16.43,15 14.5,15 11,13.43 11,11.5 12.57,8 14.5,8M14.5,16C15.33,16 16,16.67 16,17.5S15.33,19 14.5,19 13,18.33 13,17.5 13.67,16 14.5,16Z"/>
+          </svg>
+          <span>NPAL</span>
+        </a>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center space-x-6">
+        <!-- Locations Dropdown -->
+        <div class="relative group">
+          <a href="#" class="flex items-center text-white hover:text-gray-100 transition-colors font-medium text-sm md:text-base">
+            Locations
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Explore Services Dropdown -->
+        <div class="relative group">
+          <a href="#" class="flex items-center text-white hover:text-gray-100 transition-colors font-medium text-sm md:text-base">
+            Explore Services
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Action Buttons -->
+        <button class="bg-white text-[#2196F3] border-2 border-[#2196F3] px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors font-medium text-sm md:text-base whitespace-nowrap">
+          Join as Pro
+        </button>
+        <button class="bg-white text-[#2196F3] border-2 border-[#2196F3] px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors font-medium text-sm md:text-base whitespace-nowrap">
+          Get Free Lawn Mowing Quotes
+        </button>
+        <button class="bg-[#FF9800] text-white px-4 py-2 rounded-lg hover:bg-[#FB8C00] transition-colors font-medium text-sm md:text-base whitespace-nowrap">
+          Log In
+        </button>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="lg:hidden text-white focus:outline-none" id="mobile-menu-button">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="hidden lg:hidden pb-4" id="mobile-menu">
+      <div class="flex flex-col space-y-3 pt-4">
+        <a href="#" class="flex items-center text-white py-2">
+          Locations
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </a>
+        <a href="#" class="flex items-center text-white py-2">
+          Explore Services
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </a>
+        <button class="w-full bg-white text-[#2196F3] border-2 border-[#2196F3] px-4 py-2 rounded-lg font-medium text-sm mt-2">
+          Join as Pro
+        </button>
+        <button class="w-full bg-white text-[#2196F3] border-2 border-[#2196F3] px-4 py-2 rounded-lg font-medium text-sm">
+          Get Free Lawn Mowing Quotes
+        </button>
+        <button class="w-full bg-[#FF9800] text-white px-4 py-2 rounded-lg font-medium text-sm">
+          Log In
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero Section with Blurred Background -->
+<section class="relative w-full min-h-[500px] md:min-h-[600px] lg:min-h-[700px] flex items-center justify-center overflow-hidden">
+  <!-- Background Image with Blur Effect -->
+  <!-- Note: Place your hero background image at: app/assets/images/hero-bg.jpg -->
+  <div class="absolute inset-0 z-0">
+    <% begin %>
+      <% bg_image = asset_path('hero-bg.jpg') %>
+      <div class="w-full h-full bg-cover bg-center" style="background-image: url('<%= bg_image %>');"></div>
+    <% rescue %>
+      <!-- Fallback gradient if image doesn't exist -->
+      <div class="w-full h-full bg-gradient-to-br from-gray-400 to-gray-600"></div>
+    <% end %>
+    <!-- Blur overlay -->
+    <div class="absolute inset-0 bg-black bg-opacity-30 backdrop-blur-sm"></div>
+  </div>
+  
+  <!-- Content Overlay -->
+  <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-center">
+      <div class="bg-white rounded-lg md:rounded-xl p-8 md:p-12 lg:p-16 max-w-4xl w-full shadow-2xl relative">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <h1 class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 leading-tight text-center md:text-left">
+            Find the best lawn mower repair<br class="hidden md:block"> shops in Denver, Colorado
+          </h1>
+          <!-- Green Tag -->
+          <div class="flex-shrink-0">
+            <span class="inline-block bg-[#8BC34A] text-white px-4 py-2 rounded-lg md:rounded-xl text-sm md:text-base font-semibold whitespace-nowrap">
+              22 near you
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Breadcrumbs -->
+  <div class="absolute bottom-4 left-4 md:left-8 z-10">
+    <nav class="text-sm md:text-base text-[#64B5F6] font-medium">
+      <a href="/" class="hover:text-white transition-colors">GreenPal</a>
+      <span class="mx-2">></span>
+      <a href="#" class="hover:text-white transition-colors">Lawn Mower Repair</a>
+      <span class="mx-2">></span>
+      <span class="text-white">Denver</span>
+    </nav>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative bg-[#1A364D] text-white overflow-hidden">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <!-- Top Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
+      <!-- GreenPal Introduction (Left) -->
+      <div class="lg:col-span-2">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          <span class="text-4xl md:text-5xl">G</span>REEN <span class="text-4xl md:text-5xl">P</span>AL
+        </h2>
+        <p class="text-gray-300 mb-4 leading-relaxed max-w-lg">
+          GreenPal connects homeowners with trusted lawn care professionals. Our platform makes it easy to find, book, and manage lawn care services in your area.
+        </p>
+        <p class="text-gray-300 mb-6 leading-relaxed max-w-lg">
+          Whether you need regular mowing, fertilization, or seasonal cleanup, GreenPal has you covered with vetted professionals ready to help.
+        </p>
+        <h3 class="text-xl md:text-2xl font-bold mb-4">Get the remote control for your lawn</h3>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button class="flex items-center justify-center bg-transparent border-2 border-white rounded-lg px-6 py-3 hover:bg-white hover:text-[#1A364D] transition-colors">
+            <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span class="font-medium">Play Store</span>
+          </button>
+          <button class="flex items-center justify-center bg-transparent border-2 border-white rounded-lg px-6 py-3 hover:bg-white hover:text-[#1A364D] transition-colors">
+            <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.82-1.05-.06-2.11-.06-3.24-.06v.01c-1.13 0-2.19 0-3.24.06-1.03.06-2.1.13-3.08-.82-1.01-.98-.88-2.05-.82-3.08.06-1.05.06-2.11.06-3.24v-.01c0-1.13 0-2.19-.06-3.24-.06-1.03-.19-2.1.82-3.08.98-.95 2.05-.88 3.08-.82 1.05.06 2.11.06 3.24.06h.01c1.13 0 2.19 0 3.24-.06 1.03-.06 2.1-.13 3.08.82 1.01.98.88 2.05.82 3.08-.06 1.05-.06 2.11-.06 3.24v.01c0 1.13 0 2.19.06 3.24.06 1.03.19 2.1-.82 3.08zm-1.27-7.28l-5 3v-6l5 3z"/>
+            </svg>
+            <span class="font-medium">App Store</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- GreenPal Links (Middle) -->
+      <div>
+        <h4 class="text-lg md:text-xl font-bold mb-4">GreenPal</h4>
+        <ul class="space-y-2 text-gray-300">
+          <li><a href="#" class="hover:text-white transition-colors">Lawn Care Blog</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Snow Removal Services</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Frequently Asked Questions</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Affordable Lawn Care</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Lawn Care Near Me</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Lawn Mowing Tips</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Landscaping</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Yard Clean Up Tips</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Order Lawn Care</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">GreenPal Reviews</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+        </ul>
+      </div>
+      
+      <!-- Providers & Social (Right) -->
+      <div>
+        <h4 class="text-lg md:text-xl font-bold mb-4">Providers</h4>
+        <ul class="space-y-2 text-gray-300 mb-8">
+          <li><a href="#" class="hover:text-white transition-colors">Apply to be a GreenPal</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Vendor Free Lawn</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Business Guides</a></li>
+        </ul>
+        
+        <h4 class="text-lg md:text-xl font-bold mb-4">Connect with us</h4>
+        <div class="flex gap-3 mb-6">
+          <a href="#" class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[#1A364D] transition-colors">
+            <span class="font-bold">f</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[#1A364D] transition-colors">
+            <span class="font-bold">X</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[#1A364D] transition-colors">
+            <span class="font-bold">P</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[#1A364D] transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Satisfaction Badge -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="bg-[#3498DB] text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap">
+            Total Satisfaction backed by the GreenPal Guarantee!
+          </div>
+          <div class="relative">
+            <div class="w-20 h-20 rounded-full border-4 border-[#4CAF50] bg-[#87CEEB] flex items-center justify-center">
+              <div class="text-center text-xs font-bold text-[#1A364D] leading-tight">
+                GREENPAL<br>COMMUNITY<br>TRUST
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Locations Section -->
+    <div class="mb-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <div class="space-y-2">
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Matthews, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Charleston, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Charlotte, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Gastonia, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Concord, NC</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Huntersville, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Kannapolis, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Monroe, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Mooresville, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Salisbury, NC</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Spartanburg, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Statesville, NC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Summerville, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Tega Cay, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Waxhaw, NC</div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Fort Mill, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Rock Hill, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Indian Land, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Lake Wylie, SC</div>
+          <div class="text-gray-300 hover:text-white transition-colors cursor-pointer">Pineville, NC</div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-6">
+        <button class="bg-transparent border-2 border-white text-white px-6 py-2 rounded-lg hover:bg-white hover:text-[#1A364D] transition-colors font-medium">
+          Show More
+        </button>
+      </div>
+    </div>
+    
+    <!-- Bottom Footer Strip -->
+    <div class="border-t border-gray-600 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-300">
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+      </div>
+      <div>
+        Copyright © <%= Date.current.year %> GreenPal Co. All rights reserved.
+      </div>
+    </div>
+  </div>
+  
+  <!-- Blurry Effect at Bottom -->
+  <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#1A364D] to-transparent backdrop-blur-sm pointer-events-none"></div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      if (mobileMenu && !mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+  });
+</script>
