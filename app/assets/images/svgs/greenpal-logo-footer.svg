@@ -1,0 +1,15 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- GR -->
+  <text x="0" y="45" fill="white" font-family="Arial, sans-serif" font-size="48" font-weight="bold">GR</text>
+  <!-- Green Leaf Icon replacing E -->
+  <g transform="translate(50, 5)">
+    <path d="M8 12C8 10.8954 8.89543 10 10 10C11.1046 10 12 10.8954 12 12V20C12 21.1046 11.1046 22 10 22C8.89543 22 8 21.1046 8 20V12Z" fill="#4CAF50"/>
+    <path d="M10 8C9.44772 8 9 8.44772 9 9C9 9.55228 9.44772 10 10 10C10.5523 10 11 9.55228 11 9C11 8.44772 10.5523 8 10 8Z" fill="#4CAF50"/>
+    <path d="M10 20C9.44772 20 9 20.4477 9 21C9 21.5523 9.44772 22 10 22C10.5523 22 11 21.5523 11 21C11 20.4477 10.5523 20 10 20Z" fill="#4CAF50"/>
+    <!-- Leaf shape -->
+    <path d="M10 6L12 10L10 14L8 10L10 6Z" fill="#4CAF50"/>
+    <path d="M10 18L12 22L10 26L8 22L10 18Z" fill="#4CAF50"/>
+  </g>
+  <!-- NPAL -->
+  <text x="70" y="45" fill="white" font-family="Arial, sans-serif" font-size="48" font-weight="bold">NPAL</text>
+</svg>
